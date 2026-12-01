@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cable Rebel | Live TV, Sports and Movies in One Hub</title>
+<meta name="description" content="1,000+ HD channels and 5,000+ commercial-free movies and shows on demand. Watch on up to 5 devices. Plans from $24.99.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b0818">
+<link rel="icon" href="assets/icon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0b0818; --ink2:#120d26; --ink3:#1a1236;
+  --brand:#7443ff; --brand-d:#5b2fe6; --glow:#9b7bff; --lav:#c4b5ff; --mist:#efeaff;
+  --bg:#f6f5fb; --text:#111214; --muted:#5d5f6b; --line:#e7e8ea;
+  --tp:#00b67a; --gold:#fab505;
+  --r:20px; --max:1200px;
+  --fh:'Bricolage Grotesque',system-ui,sans-serif; --fb:'Inter',system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--fb);color:var(--text);background:var(--bg);line-height:1.55;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--fh);letter-spacing:-.02em;line-height:1.04}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font:600 13px/1 var(--fb);letter-spacing:.14em;text-transform:uppercase;color:var(--brand)}
+.dark .eyebrow{color:var(--lav)}
+.h2{font-size:clamp(34px,4.6vw,56px);font-weight:800}
+.lead{font-size:clamp(16px,1.6vw,19px);color:var(--muted);max-width:640px}
+.dark .lead{color:#c9c3e6}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:56px;padding:0 28px;border-radius:999px;font:700 16px/1 var(--fb);white-space:nowrap;transition:transform .2s,box-shadow .2s,background .2s}
+.btn-primary{background:linear-gradient(135deg,#8b63ff 0%,#7443ff 45%,#5b2fe6 100%);color:#fff;box-shadow:0 10px 30px -8px rgba(116,67,255,.7),inset 0 1px 0 rgba(255,255,255,.25)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 40px -8px rgba(116,67,255,.85)}
+.btn-ghost{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(8px)}
+.btn-ghost:hover{background:rgba(255,255,255,.14)}
+.btn-dark{background:var(--ink);color:#fff}
+.btn svg{width:18px;height:18px}
+
+/* header */
+.hdr{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+.hdr.solid{background:rgba(11,8,24,.82);backdrop-filter:blur(14px);border-color:rgba(255,255,255,.08)}
+.hdr .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
+.hdr .logo img{height:36px;width:auto}
+.nav{display:flex;gap:30px;font:500 15px/1 var(--fb);color:#d9d4f2}
+.nav a:hover{color:#fff}
+.hdr-cta{display:flex;align-items:center;gap:10px}
+.hdr-cta .login{font:600 15px/1 var(--fb);color:#fff;padding:12px 16px}
+.hdr-cta .btn{height:44px;padding:0 20px;font-size:15px}
+
+/* hero */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;background:var(--ink);color:#fff;overflow:hidden;padding:120px 0 80px}
+.hero-bg{position:absolute;inset:0;background:url(assets/hero.jpg) center 35%/cover no-repeat;transform:scale(1.04)}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:
+  linear-gradient(90deg,rgba(11,8,24,.94) 0%,rgba(11,8,24,.7) 36%,rgba(11,8,24,.1) 68%,rgba(11,8,24,.4) 100%),
+  linear-gradient(180deg,rgba(11,8,24,.35) 0%,rgba(11,8,24,0) 30%,rgba(11,8,24,.2) 70%,#0b0818 100%)}
+.hero::after{content:"";position:absolute;z-index:1;width:900px;height:900px;left:-300px;top:-200px;background:radial-gradient(circle,rgba(116,67,255,.35),transparent 60%);pointer-events:none}
+.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.25fr .85fr;gap:56px;align-items:center}
+.tp-pill{display:inline-flex;align-items:center;gap:10px;padding:8px 14px 8px 10px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);font:500 14px/1 var(--fb);color:#e9e5fb;backdrop-filter:blur(8px)}
+.tp-pill b{color:#fff}
+.stars{display:inline-flex;gap:2px}
+.stars i{width:18px;height:18px;background:var(--tp);display:grid;place-items:center}
+.stars i.half{background:linear-gradient(90deg,var(--tp) 50%,#dcdce6 50%)}
+.dark .stars i.half,.hero .stars i.half{background:linear-gradient(90deg,var(--tp) 50%,rgba(255,255,255,.28) 50%)}
+.stars i svg{width:13px;height:13px;fill:#fff}
+.stars.lg i{width:28px;height:28px}.stars.lg i svg{width:20px;height:20px}
+.hero h1{font-size:clamp(46px,6.4vw,86px);font-weight:800;margin:22px 0 20px}
+.hero h1 em{font-style:normal;background:linear-gradient(100deg,#c4b5ff 0%,#9b7bff 40%,#7443ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.sub{font-size:clamp(17px,1.7vw,20px);color:#d4cff0;max-width:560px}
+.hero p.sub b{color:#fff;font-weight:600}
+.hero-ctas{display:flex;gap:14px;margin:34px 0 22px;flex-wrap:wrap}
+.ticks{display:flex;flex-wrap:wrap;gap:10px 22px;font:500 14px/1.3 var(--fb);color:#bdb6e0}
+.ticks span{display:inline-flex;align-items:center;gap:8px}
+.ticks svg{width:16px;height:16px;flex:none;color:#9b7bff}
+
+.offer{position:relative;border-radius:28px;padding:30px;background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(22px);box-shadow:0 40px 80px -30px rgba(0,0,0,.8),0 0 0 1px rgba(155,123,255,.15) inset}
+.offer .tag{position:absolute;top:-14px;right:24px;background:linear-gradient(135deg,#fab505,#f1a144);color:#1a1000;font:800 12px/1 var(--fb);letter-spacing:.1em;text-transform:uppercase;padding:9px 14px;border-radius:999px;box-shadow:0 8px 20px -6px rgba(250,181,5,.6)}
+.offer .k{font:600 13px/1 var(--fb);letter-spacing:.12em;text-transform:uppercase;color:var(--lav)}
+.offer .oname{font:800 30px/1.1 var(--fh);margin:10px 0 2px}
+.offer .len{color:#bdb6e0;font-size:15px}
+.offer .price{display:flex;align-items:flex-end;gap:10px;margin:22px 0 6px}
+.offer .price b{font:800 64px/0.9 var(--fh);letter-spacing:-.03em}
+.offer .price b sup{font-size:28px;vertical-align:top;position:relative;top:6px;margin-right:2px}
+.offer .price span{color:#bdb6e0;font-size:15px;padding-bottom:6px}
+.offer .per{display:inline-block;margin-top:6px;font:600 14px/1 var(--fb);color:#fff;background:rgba(116,67,255,.35);border:1px solid rgba(155,123,255,.5);padding:8px 12px;border-radius:10px}
+.offer ul{list-style:none;margin:24px 0;display:grid;gap:12px;font-size:15px;color:#e6e2fa}
+.offer li{display:flex;gap:10px;align-items:flex-start}
+.offer li svg{width:18px;height:18px;flex:none;margin-top:2px;color:#9b7bff}
+.offer .btn{width:100%}
+.offer .alt{display:block;text-align:center;margin-top:14px;font-size:14px;color:#bdb6e0}
+.offer .alt a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+
+/* trust strip */
+.strip{background:var(--ink);color:#fff;border-top:1px solid rgba(255,255,255,.07);border-bottom:1px solid rgba(255,255,255,.07)}
+.strip .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.strip .it{padding:30px 20px;text-align:center;border-left:1px solid rgba(255,255,255,.08)}
+.strip .it:first-child{border-left:0}
+.strip .n{font:800 clamp(30px,3.4vw,44px)/1 var(--fh);background:linear-gradient(180deg,#fff,#c4b5ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.strip .l{margin-top:8px;font-size:14px;color:#a9a2cf}
+
+/* sections */
+section{position:relative}
+.sec{padding:110px 0}
+.sec-head{display:flex;flex-direction:column;gap:16px;margin-bottom:56px}
+.sec-head.center{align-items:center;text-align:center}
+.sec-head.center .lead{margin:0 auto}
+.dark{background:var(--ink);color:#fff}
+
+/* benefits */
+.benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.bcard{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:30px;transition:transform .25s,box-shadow .25s}
+.bcard:hover{transform:translateY(-4px);box-shadow:0 30px 60px -30px rgba(43,22,110,.35)}
+.bcard .ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#efeaff,#e2d9ff);color:var(--brand);margin-bottom:22px}
+.bcard .ic svg{width:26px;height:26px}
+.bcard h3{font-size:22px;font-weight:700;margin-bottom:8px}
+.bcard p{color:var(--muted);font-size:15.5px}
+
+/* showcase */
+.show{display:grid;grid-template-columns:1.4fr 1fr;grid-template-rows:300px 300px;gap:18px}
+.tile{position:relative;border-radius:24px;overflow:hidden;background:#1a1236;isolation:isolate}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.tile:hover img{transform:scale(1.05)}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,8,24,0) 35%,rgba(11,8,24,.92) 100%)}
+.tile .cap{position:absolute;left:28px;right:28px;bottom:24px;z-index:2}
+.tile .chip{display:inline-block;font:700 12px/1 var(--fb);letter-spacing:.12em;text-transform:uppercase;padding:7px 10px;border-radius:8px;background:rgba(116,67,255,.9);margin-bottom:12px}
+.tile .chip.live{background:#ff254c}
+.tile .chip.live::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#fff;margin-right:7px;vertical-align:1px;animation:pulse 1.4s infinite}
+@keyframes pulse{50%{opacity:.25}}
+.tile h3{font-size:clamp(24px,2.6vw,34px);font-weight:800}
+.tile p{color:#cfc9ec;font-size:15px;margin-top:6px;max-width:440px}
+.tile.big{grid-row:span 2}
+.show-row{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+.show-row .tile{height:260px}
+.regions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:44px}
+.regions span{font:600 14px/1 var(--fb);padding:12px 18px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#e3def8}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:s}
+.step{position:relative;padding:34px 30px 30px;border-radius:var(--r);background:#fff;border:1px solid var(--line)}
+.step .num{font:800 64px/1 var(--fh);background:linear-gradient(180deg,#7443ff,#c4b5ff);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:16px}
+.step h3{font-size:23px;margin-bottom:10px}
+.step p{color:var(--muted);font-size:15.5px}
+.step .line{position:absolute;top:66px;right:-22px;width:22px;height:2px;background:linear-gradient(90deg,#c4b5ff,transparent)}
+
+/* pricing */
+.pricing{background:radial-gradient(1000px 500px at 50% 0%,rgba(116,67,255,.28),transparent 70%),var(--ink)}
+.plans{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;align-items:stretch}
+.plan{position:relative;display:flex;flex-direction:column;border-radius:24px;padding:30px 26px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);color:#fff}
+.plan.best{background:linear-gradient(170deg,#7443ff 0%,#4b22c9 100%);border-color:transparent;box-shadow:0 40px 80px -30px rgba(116,67,255,.9);transform:translateY(-12px)}
+.plan .badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:#fab505;color:#1a1000;font:800 12px/1 var(--fb);letter-spacing:.1em;text-transform:uppercase;padding:8px 14px;border-radius:999px;white-space:nowrap}
+.plan .name{font:700 22px/1 var(--fh)}
+.plan .days{margin-top:8px;font-size:14px;color:#b9b2dc}
+.plan.best .days{color:#e4dcff}
+.plan .amt{margin:26px 0 4px;font:800 50px/1 var(--fh);letter-spacing:-.03em}
+.plan .amt sup{font-size:22px;vertical-align:top;position:relative;top:4px;margin-right:2px}
+.plan .pm{font-size:14px;color:#b9b2dc}
+.plan.best .pm{color:#efe9ff}
+.plan .save{display:inline-block;margin-top:14px;font:700 13px/1 var(--fb);padding:8px 10px;border-radius:8px;background:rgba(145,205,99,.16);color:#b9f08f;border:1px solid rgba(145,205,99,.35);align-self:flex-start}
+.plan.best .save{background:rgba(255,255,255,.18);color:#fff;border-color:rgba(255,255,255,.35)}
+.plan .sp{flex:1;min-height:22px}
+.plan .btn{width:100%;height:52px;margin-top:22px}
+.plan .btn-ghost{border-color:rgba(255,255,255,.25)}
+.plan.best .btn{background:#fff;color:#3b17b0;box-shadow:none}
+.incl{margin-top:44px;display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.incl div{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;color:#d9d4f2;padding:16px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}
+.incl svg{width:18px;height:18px;flex:none;color:#91cd63;margin-top:1px}
+.paynote{text-align:center;color:#a9a2cf;font-size:14px;margin-top:26px}
+.trialbar{margin-top:30px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 26px;border-radius:20px;border:1px dashed rgba(196,181,255,.45);background:rgba(116,67,255,.1)}
+.trialbar b{font:800 22px/1.1 var(--fh)}
+.trialbar p{color:#c9c3e6;font-size:15px;margin-top:4px}
+
+/* devices */
+.devices{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+.dev{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px 16px 20px;text-align:center}
+.dev img{width:88px;height:auto;margin:0 auto 14px;border-radius:18px}
+.dev b{font:700 16px/1.25 var(--fb)}
+
+/* reviews */
+.tp-head{display:flex;align-items:center;justify-content:space-between;gap:30px;flex-wrap:wrap;padding:30px 34px;border-radius:24px;background:#fff;border:1px solid var(--line);margin-bottom:28px}
+.tp-score{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.tp-score .big{font:800 64px/1 var(--fh)}
+.tp-score .word{font:800 26px/1 var(--fh)}
+.tp-score .meta{color:var(--muted);font-size:14.5px;margin-top:8px}
+.tp-brand{display:inline-flex;align-items:center;gap:6px;font:700 16px/1 var(--fb)}
+.tp-brand svg{width:20px;height:20px;fill:var(--tp)}
+.dist{display:grid;gap:7px;min-width:260px}
+.dist div{display:grid;grid-template-columns:54px 1fr 40px;align-items:center;gap:10px;font-size:13px;color:var(--muted)}
+.dist i{display:block;height:8px;border-radius:9px;background:#ececf2;overflow:hidden}
+.dist i u{display:block;height:100%;background:var(--tp)}
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.rv{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:26px}
+.rv .src{display:flex;align-items:center;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:14px}
+.rv .src .tp-brand{font-size:13px}
+.rv .src .tp-brand svg{width:15px;height:15px}
+.rv h3{font:700 19px/1.25 var(--fh);margin-bottom:10px}
+.rv p{color:#33343d;font-size:15.5px;flex:1}
+.rv .who{display:flex;align-items:center;gap:12px;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.rv .av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font:700 15px/1 var(--fb);color:#fff;background:linear-gradient(135deg,#9b7bff,#5b2fe6)}
+.rv .who b{display:block;font-size:15px}
+.rv .who span{font-size:13px;color:var(--muted)}
+.rv-more{text-align:center;margin-top:30px}
+.rv-more a{font-weight:600;color:var(--brand);text-decoration:underline;text-underline-offset:4px}
+
+/* faq */
+.faq{max-width:860px;margin:0 auto;display:grid;gap:12px}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:18px;padding:0 26px;transition:box-shadow .2s}
+.faq details[open]{box-shadow:0 20px 40px -28px rgba(43,22,110,.35);border-color:#d9cfff}
+.faq summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 0;font:700 18px/1.3 var(--fh)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .pm{flex:none;width:32px;height:32px;border-radius:50%;background:var(--mist);color:var(--brand);display:grid;place-items:center;transition:transform .25s}
+.faq details[open] summary .pm{transform:rotate(45deg)}
+.faq .a{padding:0 0 22px;color:var(--muted);font-size:15.5px}
+.faq .a a{color:var(--brand);text-decoration:underline}
+
+/* final cta */
+.final{position:relative;overflow:hidden;background:var(--ink);color:#fff;text-align:center;padding:130px 0}
+.final .bg{position:absolute;inset:0;background:url(assets/sports.jpg) center/cover;opacity:.35}
+.final::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(800px 400px at 50% 50%,rgba(116,67,255,.45),transparent 70%),linear-gradient(180deg,#0b0818 0%,rgba(11,8,24,.6) 40%,rgba(11,8,24,.6) 60%,#0b0818 100%)}
+.final .wrap{position:relative;z-index:2}
+.final h2{font-size:clamp(40px,6vw,80px);font-weight:800;margin:18px 0}
+.final p{color:#d4cff0;font-size:18px;max-width:560px;margin:0 auto}
+.final .hero-ctas{justify-content:center}
+
+/* footer */
+footer{background:#07050f;color:#a9a2cf;padding:70px 0 40px;font-size:14.5px}
+.fgrid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.2fr;gap:40px}
+footer img{height:34px;width:auto;margin-bottom:18px}
+footer h4{color:#fff;font:700 15px/1 var(--fb);margin-bottom:16px}
+footer ul{list-style:none;display:grid;gap:11px}
+footer a:hover{color:#fff}
+.fbot{margin-top:50px;padding-top:24px;border-top:1px solid rgba(255,255,255,.08);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px}
+
+/* sticky mobile cta */
+.mcta{display:none}
+
+/* responsive */
+@media (max-width:1080px){
+  .hero .wrap{grid-template-columns:1fr;gap:40px}
+  .offer{max-width:520px}
+  .plans{grid-template-columns:repeat(2,1fr)}
+  .plan.best{transform:none}
+  .incl{grid-template-columns:repeat(2,1fr)}
+  .devices{grid-template-columns:repeat(3,1fr)}
+  .reviews{grid-template-columns:repeat(2,1fr)}
+  .fgrid{grid-template-columns:1fr 1fr}
+  .nav{display:none}
+}
+@media (max-width:720px){
+  .wrap{padding:0 20px}
+  .hdr .wrap{height:64px}
+  .hdr .logo img{height:28px}
+  .hdr-cta .login{display:none}
+  .hdr-cta .btn{height:40px;padding:0 16px;font-size:14px}
+  .hero{padding:96px 0 48px;min-height:auto;align-items:flex-start}
+  .hero-bg{background-size:auto 520px;background-position:50% 0;transform:none}
+  .hero::before{background:linear-gradient(180deg,rgba(11,8,24,.35) 0%,rgba(11,8,24,.72) 260px,rgba(11,8,24,.97) 520px,#0b0818 100%)}
+  .hero h1{margin:18px 0 14px}
+  .hero-ctas{flex-direction:column;margin:26px 0 18px}
+  .hero-ctas .btn{width:100%}
+  .ticks{gap:10px 16px;font-size:13px}
+  .offer{padding:24px 22px}
+  .offer .price b{font-size:54px}
+  .strip .wrap{grid-template-columns:1fr 1fr;padding:0}
+  .strip .it{padding:22px 10px;border-left:0;border-top:1px solid rgba(255,255,255,.08)}
+  .strip .it:nth-child(-n+2){border-top:0}
+  .strip .it:nth-child(even){border-left:1px solid rgba(255,255,255,.08)}
+  .sec{padding:72px 0}
+  .sec-head{margin-bottom:36px}
+  .benefits,.steps,.reviews{grid-template-columns:1fr}
+  .bcard{padding:24px}
+  .show{grid-template-columns:1fr;grid-template-rows:none}
+  .show .tile,.show-row .tile{height:240px}
+  .tile.big{grid-row:auto;height:320px}
+  .show-row{grid-template-columns:1fr}
+  .step .line{display:none}
+  .plans{grid-template-columns:1fr;gap:16px}
+  .plan.best{order:-1;margin-top:10px}
+  .incl{grid-template-columns:1fr}
+  .trialbar{flex-direction:column;align-items:stretch;text-align:center}
+  .devices{grid-template-columns:repeat(2,1fr);gap:12px}
+  .devices .dev:last-child{grid-column:span 2}
+  .dev img{width:72px}
+  .tp-head{padding:24px 22px}
+  .tp-score .big{font-size:52px}
+  .dist{min-width:0;width:100%}
+  .faq details{padding:0 20px}
+  .faq summary{font-size:16.5px}
+  .final{padding:90px 0 110px}
+  .fgrid{grid-template-columns:1fr 1fr;gap:30px}
+  .fgrid > div:first-child{grid-column:span 2}
+  footer{padding-bottom:110px}
+  .mcta{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;align-items:center;justify-content:space-between;gap:12px;padding:10px 10px 10px 18px;border-radius:18px;background:rgba(11,8,24,.92);backdrop-filter:blur(14px);border:1px solid rgba(155,123,255,.35);box-shadow:0 20px 40px -10px rgba(0,0,0,.6);color:#fff;transform:translateY(140%);transition:transform .35s}
+  .mcta.on{transform:none}
+  .mcta small{display:block;color:#bdb6e0;font-size:12px}
+  .mcta b{font:800 17px/1.1 var(--fh)}
+  .mcta .btn{height:46px;padding:0 18px;font-size:15px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<header class="hdr" id="hdr">
+  <div class="wrap">
+    <a class="logo" href="https://cablerebel.com/" aria-label="Cable Rebel home"><img src="assets/logo-white.svg" alt="Cable Rebel"></a>
+    <nav class="nav">
+      <a href="#watch">What you get</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#devices">Devices</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://cablerebel.com/blog">Blog</a>
+    </nav>
+    <div class="hdr-cta">
+      <a class="login" href="https://cablerebel.com/Login">Log in</a>
+      <a class="btn btn-primary" href="https://cablerebel.com/trial">Free trial</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="hero-bg" role="img" aria-label="Living room at night with a glowing TV"></div>
+  <div class="wrap">
+    <div>
+      <a class="tp-pill" href="https://www.trustpilot.com/review/cablerebel.cc" target="_blank" rel="noopener">
+        <span class="stars"><i><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.7l7.1-.6z"/></svg></i><i><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.7l7.1-.6z"/></svg></i><i><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.7l7.1-.6z"/></svg></i><i><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.7l7.1-.6z"/></svg></i><i class="half"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.7l7.1-.6z"/></svg></i></span>
+        <span><b>4.3 Excellent</b> on Trustpilot</span>
+      </a>
+      <h1>Cut the cord.<br><em>Not the channels.</em></h1>
+      <p class="sub">One hub for live TV, sports and movies. <b>1,000+ HD channels</b> and <b>5,000+ commercial-free movies and shows</b> on demand, on up to 5 devices.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="https://cablerebel.com/trial">Start your 10-day free trial <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+        <a class="btn btn-ghost" href="#pricing">See plans from $24.99</a>
+      </div>
+      <div class="ticks">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Pay by card or crypto</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>24/7 live chat support</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Join 10,000+ people</span>
+      </div>
+    </div>
+    <aside class="offer" aria-label="Best value plan">
+      <span class="tag">Best value</span>
+      <div class="k">Our best value plan</div>
+      <div class="oname">Premium</div>
+      <div class="len">180 days of movies and live TV</div>
+      <div class="price"><b><sup>$</sup>89.99</b><span>for 180 days</span></div>
+      <span class="per">That's about $15.00 a month</span>
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>1,000+ HD channels, all categories</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>5,000+ movies and shows on demand</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Up to 5 devices per user</li>
+      </ul>
+      <a class="btn btn-primary" href="https://cablerebel.com/register">Get Premium <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+      <span class="alt">Or go yearly for <a href="#pricing">$159.99, about $13.33 a month</a></span>
+    </aside>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="wrap">
+    <div class="it"><div class="n">1,000+</div><div class="l">HD live channels</div></div>
+    <div class="it"><div class="n">5,000+</div><div class="l">Movies and shows on demand</div></div>
+    <div class="it"><div class="n">5</div><div class="l">Devices per user</div></div>
+    <div class="it"><div class="n">24/7</div><div class="l">Live chat support</div></div>
+  </div>
+</div>
+
+<section class="sec" id="why">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Why Cable Rebel</span>
+      <h2 class="h2">Everything cable gave you.<br>None of the cable box.</h2>
+      <p class="lead">Movies, TV shows, live sports and live TV in one place, on the screens you already own.</p>
+    </div>
+    <div class="benefits">
+      <div class="bcard reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div><h3>All in one place</h3><p>Live TV, live sports, movies and shows in one app. No more switching between services.</p></div>
+      <div class="bcard reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 3v18M17 3v18M3 8h4M3 16h4M17 8h4M17 16h4M3 12h18"/></svg></div><h3>Commercial-free on demand</h3><p>A VOD library with over 5,000 commercial-free movies and TV shows, ready when you are.</p></div>
+      <div class="bcard reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="13" height="10" rx="1.5"/><path d="M5 19h7"/><rect x="17" y="8" width="5" height="11" rx="1.2"/></svg></div><h3>Up to 5 devices</h3><p>Watch on your TV, phone, tablet or computer. Up to 5 devices per user.</p></div>
+      <div class="bcard reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.8 3.9 6 3.9 9.5s-1.3 6.7-3.9 9.5c-2.6-2.8-3.9-6-3.9-9.5S9.4 5.3 12 2.5z"/></svg></div><h3>Channels from everywhere</h3><p>US, Canada, UK, Latino, Germany, Nordic, Arabic and more.</p></div>
+      <div class="bcard reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div><h3>Every category</h3><p>Sports, entertainment, news, kids and more, all in HD.</p></div>
+      <div class="bcard reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg></div><h3>Real people, 24/7</h3><p>Live chat support around the clock, plus email at support@cablerebel.com.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec dark" id="watch">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="eyebrow">What you can watch</span>
+      <h2 class="h2">Game day. Movie night.<br>Every night.</h2>
+      <p class="lead">From the big match to the morning news, it is all in one hub.</p>
+    </div>
+    <div class="show">
+      <div class="tile big reveal"><img src="assets/sports.jpg" alt="Floodlit stadium at night"><div class="cap"><span class="chip live">Live</span><h3>Live sports</h3><p>Follow the action live in HD from your couch, or on the go.</p></div></div>
+      <div class="tile reveal"><img src="assets/movies.jpg" alt="Film reel and popcorn"><div class="cap"><span class="chip">On demand</span><h3>Movies and series</h3><p>5,000+ titles, commercial-free.</p></div></div>
+      <div class="tile reveal"><img src="assets/news.jpg" alt="News studio"><div class="cap"><span class="chip">24/7</span><h3>News</h3><p>Stay on top of the headlines, live.</p></div></div>
+    </div>
+    <div class="show-row">
+      <div class="tile reveal"><img src="assets/family.jpg" alt="Family watching TV together"><div class="cap"><span class="chip">For everyone</span><h3>Kids and family</h3><p>Something for every age, on every screen in the house.</p></div></div>
+      <div class="tile reveal"><img src="assets/hero.jpg" alt="Glowing TV in a dark living room"><div class="cap"><span class="chip">1,000+ channels</span><h3>Live TV and entertainment</h3><p>All categories, all in HD.</p></div></div>
+    </div>
+    <div class="regions reveal">
+      <span>United States</span><span>Canada</span><span>United Kingdom</span><span>Latino</span><span>Germany</span><span>Nordic</span><span>Arabic</span><span>and more</span>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="how">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="eyebrow">How it works</span>
+      <h2 class="h2">Streaming in 3 easy steps</h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><div class="num">01</div><h3>Choose your plan</h3><p>Pick the plan that works for you. Movies, TV shows, live sports and live TV, all in one place.</p><span class="line"></span></div>
+      <div class="step reveal"><div class="num">02</div><h3>Get your access details</h3><p>Once you register, your login details are sent by email. Check your inbox or spam folder, or contact support.</p><span class="line"></span></div>
+      <div class="step reveal"><div class="num">03</div><h3>Start streaming</h3><p>Log in, set up your device and enjoy. Our team is here 24/7 to help you get started.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec dark pricing" id="pricing">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="eyebrow">Plans and pricing</span>
+      <h2 class="h2">Pick your plan. Start watching.</h2>
+      <p class="lead">Every plan includes every channel and the full on-demand library. Longer plans cost less per month.</p>
+    </div>
+    <div class="plans">
+      <div class="plan reveal"><div class="name">Essential</div><div class="days">30 days</div><div class="amt"><sup>$</sup>24.99</div><div class="pm">for 30 days</div><div class="sp"></div><a class="btn btn-ghost" href="https://cablerebel.com/register">Choose Essential</a></div>
+      <div class="plan reveal"><div class="name">Plus</div><div class="days">90 days</div><div class="amt"><sup>$</sup>51.99</div><div class="pm">about $17.33 a month</div><span class="save">Save 31%</span><div class="sp"></div><a class="btn btn-ghost" href="https://cablerebel.com/register">Choose Plus</a></div>
+      <div class="plan best reveal"><span class="badge">Best value</span><div class="name">Premium</div><div class="days">180 days</div><div class="amt"><sup>$</sup>89.99</div><div class="pm">about $15.00 a month</div><span class="save">Save 40%</span><div class="sp"></div><a class="btn" href="https://cablerebel.com/register">Choose Premium</a></div>
+      <div class="plan reveal"><div class="name">Ultimate</div><div class="days">365 days</div><div class="amt"><sup>$</sup>159.99</div><div class="pm">about $13.33 a month, paid annually</div><span class="save">Save 47%</span><div class="sp"></div><a class="btn btn-ghost" href="https://cablerebel.com/register">Choose Ultimate</a></div>
+    </div>
+    <div class="incl reveal">
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>1,000+ HD channels</div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>5,000+ commercial-free movies and shows</div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Up to 5 devices per user</div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Sports, entertainment, news, kids</div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>US, Canada, UK, Latino, Germany, Nordic, Arabic and more</div>
+    </div>
+    <div class="trialbar reveal">
+      <div><b>Not sure yet? Try it free for 10 days.</b><p>Create your account and start watching before you pick a plan.</p></div>
+      <a class="btn btn-primary" href="https://cablerebel.com/trial">Start free trial <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+    </div>
+    <p class="paynote">Pay by credit card or crypto. Savings compared with paying for the 30-day plan every month.</p>
+  </div>
+</section>
+
+<section class="sec" id="devices">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="eyebrow">Works on your devices</span>
+      <h2 class="h2">Your screens. Your rules.</h2>
+      <p class="lead">Cable Rebel supports most popular streaming devices. Sign up to see full device support.</p>
+    </div>
+    <div class="devices">
+      <div class="dev reveal"><img src="assets/dev-apple.png" alt=""><b>iOS and Mac</b></div>
+      <div class="dev reveal"><img src="assets/dev-android.png" alt=""><b>Android mobile and TV</b></div>
+      <div class="dev reveal"><img src="assets/dev-firetv.png" alt=""><b>FireStick and Fire TV</b></div>
+      <div class="dev reveal"><img src="assets/dev-windows.png" alt=""><b>Windows</b></div>
+      <div class="dev reveal"><img src="assets/dev-kodi.png" alt=""><b>Kodi</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="reviews" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="eyebrow">Real reviews</span>
+      <h2 class="h2">Rebels love the switch</h2>
+    </div>
+    <div class="tp-head reveal">
+      <div class="tp-score">
+        <div class="big">4.3</div>
+        <div>
+          <div class="word">Excellent</div>
+          <div style="margin-top:10px" class="stars lg"><i><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.7l7.1-.6z"/></svg></i><i><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.7l7.1-.6z"/></svg></i><i><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.7l7.1-.6z"/></svg></i><i><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.7l7.1-.6z"/></svg></i><i class="half"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.7l7.1-.6z"/></svg></i></div>
+          <div class="meta">Based on 22 reviews on <span class="tp-brand"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.7l7.1-.6z"/></svg>Trustpilot</span></div>
+        </div>
+      </div>
+      <div class="dist">
+        <div><span>5-star</span><i><u style="width:68%"></u></i><span>68%</span></div>
+        <div><span>4-star</span><i><u style="width:18%"></u></i><span>18%</span></div>
+        <div><span>3-star</span><i><u style="width:9%"></u></i><span>9%</span></div>
+        <div><span>2-star</span><i><u style="width:5%"></u></i><span>5%</span></div>
+        <div><span>1-star</span><i><u style="width:0%"></u></i><span>0%</span></div>
+      </div>
+    </div>
+    <div class="reviews">
+      <div class="rv reveal"><div class="src"><span class="tp-brand"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.7l7.1-.6z"/></svg>Trustpilot review</span><span>Nov 5, 2026</span></div><p>“Been here for 4 years now and I’ve enjoyed every minute. You can’t go wrong with this service provider. Cable Rebel is the best.”</p><div class="who"><div class="av">NS</div><div><b>Navelle Saunders</b><span>Posted on Trustpilot</span></div></div></div><div class="rv reveal"><div class="src"><span class="tp-brand"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.7l7.1-.6z"/></svg>Trustpilot review</span><span>Nov 22, 2026</span></div><p>“I love the service especially all the programming choices not to mention the price paid for them.”</p><div class="who"><div class="av">MM</div><div><b>Mark Mckinney</b><span>Posted on Trustpilot</span></div></div></div><div class="rv reveal"><div class="src"><span class="tp-brand"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.7l7.1-.6z"/></svg>Trustpilot review</span><span>Nov 5, 2026</span></div><p>“I’ve only been using them a short time, but they have delivered everything that they said they would. I look forward to using their service for a long time.”</p><div class="who"><div class="av">K</div><div><b>Kristine</b><span>Posted on Trustpilot</span></div></div></div><div class="rv reveal"><div class="src"><span class="tp-brand"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.7l7.1-.6z"/></svg>Trustpilot review</span><span>Nov 23, 2026</span></div><p>“Great customer service experience! The support tech was patient and very helpful. He asked a few questions and told me what to do and everything is working great. Thanks.”</p><div class="who"><div class="av">CM</div><div><b>Cathy Moore</b><span>Posted on Trustpilot</span></div></div></div><div class="rv reveal"><div class="src"><span class="tp-brand"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.7l7.1-.6z"/></svg>Trustpilot review</span><span>Nov 17, 2026</span></div><p>“Reliable application with minimal issues. The app needs more sorting functions for “My List”. Customer service is great. Every channel I need available.”</p><div class="who"><div class="av">RO</div><div><b>Ryan ONeill</b><span>Posted on Trustpilot</span></div></div></div><div class="rv reveal"><div class="src"><span class="tp-brand"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.7l7.1-.6z"/></svg>Trustpilot review</span><span>Nov 24, 2026</span></div><p>“always get help very quick if i need help,great service”</p><div class="who"><div class="av">M</div><div><b>marvin</b><span>Posted on Trustpilot</span></div></div></div>
+    </div>
+    <div class="rv-more"><a href="https://www.trustpilot.com/review/cablerebel.cc" target="_blank" rel="noopener">Read all reviews on Trustpilot</a></div>
+  </div>
+</section>
+
+<section class="sec" id="faq" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="eyebrow">FAQ</span>
+      <h2 class="h2">Questions, answered</h2>
+    </div>
+    <div class="faq">
+      <details class="reveal" open><summary>What is Cable Rebel?<span class="pm"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="a">Cable Rebel is a streaming service with movies, TV shows, live sports and live TV in one place. You get 1,000+ HD channels and a library of over 5,000 commercial-free movies and shows on demand.</div></details><details class="reveal"><summary>How much does it cost?<span class="pm"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="a">Essential is $24.99 for 30 days, Plus is $51.99 for 90 days, Premium is $89.99 for 180 days and Ultimate is $159.99 for 365 days. Every plan includes all channels and the full on-demand library.</div></details><details class="reveal"><summary>Is there a free trial?<span class="pm"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="a">Yes. You can start a 10-day free trial when you create your account. The offer details shown at signup apply.</div></details><details class="reveal"><summary>Which devices can I use?<span class="pm"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="a">Cable Rebel works on iOS and Mac, Android mobile and TV, FireStick and Fire TV, Windows and Kodi, and supports most compatible streaming devices.</div></details><details class="reveal"><summary>How many devices can I watch on?<span class="pm"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="a">Up to 5 devices per user.</div></details><details class="reveal"><summary>How do I get my login details?<span class="pm"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="a">Once registration is complete, your access details are sent by email. Check your inbox and spam folder, or contact support if you need help.</div></details><details class="reveal"><summary>How can I pay?<span class="pm"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="a">You can pay by credit card or crypto.</div></details><details class="reveal"><summary>Can I cancel or get a refund?<span class="pm"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="a">You can cancel renewal through support or your account. Refund requests are reviewed case by case and must be sent within 7 days of purchase or renewal. See the <a href="https://cablerebel.com/refund-policy">Refund Policy</a> for details.</div></details><details class="reveal"><summary>How do I contact support?<span class="pm"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="a">Our team is available 24/7 on live chat, or email <a href="mailto:support@cablerebel.com">support@cablerebel.com</a>.</div></details>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="bg"></div>
+  <div class="wrap">
+    <span class="eyebrow">Join 10,000+ people who trust us</span>
+    <h2>Your couch.<br>Every channel.</h2>
+    <p>1,000+ HD channels and 5,000+ movies and shows. Plans from $24.99, or try it free for 10 days.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-primary" href="https://cablerebel.com/trial">Start your 10-day free trial <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+      <a class="btn btn-ghost" href="#pricing">See plans</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div><img src="assets/logo-white.svg" alt="Cable Rebel"><p>Stream anywhere, anytime, on any screen. Movies, TV shows, live sports and live TV in one place.</p></div>
+      <div><h4>Discover</h4><ul><li><a href="https://cablerebel.com/">Home</a></li><li><a href="#pricing">Pricing</a></li><li><a href="https://cablerebel.com/blog">Blog</a></li><li><a href="https://cablerebel.com/Login">Log in</a></li></ul></div>
+      <div><h4>Legal</h4><ul><li><a href="https://cablerebel.com/privacy-policy">Privacy Policy</a></li><li><a href="https://cablerebel.com/terms-of-service">Terms of Service</a></li><li><a href="https://cablerebel.com/refund-policy">Refund Policy</a></li></ul></div>
+      <div><h4>Support</h4><ul><li>24/7 live chat</li><li><a href="mailto:support@cablerebel.com">support@cablerebel.com</a></li><li><a href="https://www.trustpilot.com/review/cablerebel.cc" target="_blank" rel="noopener">Trustpilot reviews</a></li></ul></div>
+    </div>
+    <div class="fbot"><span>© 2026 Cable Rebel. All rights reserved.</span><span>Pay by credit card or crypto</span></div>
+  </div>
+</footer>
+
+<div class="mcta" id="mcta">
+  <div><small>10 days free, then from $24.99</small><b>Start watching today</b></div>
+  <a class="btn btn-primary" href="https://cablerebel.com/trial">Free trial</a>
+</div>
+
+<script>
+(function(){
+  var h=document.getElementById('hdr'),m=document.getElementById('mcta');
+  function s(){var y=window.scrollY;h.classList.toggle('solid',y>30);m.classList.toggle('on',y>window.innerHeight*0.8);}
+  window.addEventListener('scroll',s,{passive:true});s();
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{rootMargin:'0px 0px -8% 0px'});
+    document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+  } else {document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in')});}
+})();
+</script>
+</body>
+</html>
